@@ -1,0 +1,61 @@
+import 'package:flutter/material.dart';
+
+class AdminContentScreen extends StatelessWidget {
+  const AdminContentScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFF101014),
+      appBar: AppBar(
+        backgroundColor: const Color(0xFF232A3A),
+        elevation: 0,
+        title: const Text('Content Management', style: TextStyle(color: Colors.white)),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TextField(
+              decoration: InputDecoration(
+                hintText: 'Search content...',
+                filled: true,
+                fillColor: const Color(0xFF232A3A),
+                prefixIcon: const Icon(Icons.search, color: Color(0xFF7B849C)),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide.none,
+                ),
+              ),
+              style: const TextStyle(color: Colors.white),
+            ),
+            const SizedBox(height: 24),
+            Expanded(
+              child: SingleChildScrollView(
+                child: DataTable(
+                  headingRowColor: WidgetStateProperty.all(const Color(0xFF232A3A)),
+                  columns: const [
+                    DataColumn(label: Text('Title', style: TextStyle(color: Colors.white))),
+                    DataColumn(label: Text('Type', style: TextStyle(color: Colors.white))),
+                    DataColumn(label: Text('Actions', style: TextStyle(color: Colors.white))),
+                  ],
+                  rows: List.generate(5, (index) => DataRow(cells: [
+                    DataCell(Text('Content $index', style: const TextStyle(color: Colors.white))),
+                    DataCell(Text(index % 2 == 0 ? 'Article' : 'Video', style: const TextStyle(color: Colors.white))),
+                    DataCell(Row(
+                      children: [
+                        IconButton(icon: const Icon(Icons.edit, color: Color(0xFF7B61FF)), onPressed: () {}),
+                        IconButton(icon: const Icon(Icons.delete, color: Colors.redAccent), onPressed: () {}),
+                      ],
+                    )),
+                  ])),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+} 
